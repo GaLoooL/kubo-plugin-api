@@ -136,4 +136,30 @@ mod tests {
             })
         );
     }
+
+    #[test]
+    fn rejects_non_ascii_letters() {
+        assert_eq!(
+            TranslationKey::new("éxito"),
+            Err(TranslationKeyError::InvalidStart('é'))
+        );
+        // Las letras con tilde o la eñe no son ASCII.
+        assert_eq!(
+            TranslationKey::new("año"),
+            Err(TranslationKeyError::InvalidChar {
+                position: 1,
+                ch: 'ñ'
+            })
+        );
+    }
+
+    #[test]
+    fn parse_validates_like_new() {
+        let key: TranslationKey = "title-bar_menu".parse().expect("valid key");
+        assert_eq!(key.to_string(), "title-bar_menu");
+        assert_eq!(
+            "".parse::<TranslationKey>(),
+            Err(TranslationKeyError::Empty)
+        );
+    }
 }

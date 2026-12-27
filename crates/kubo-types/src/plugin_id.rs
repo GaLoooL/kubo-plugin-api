@@ -181,4 +181,25 @@ mod tests {
         assert_eq!(PluginId::new("kubo"), Err(PluginIdError::Reserved));
         assert!(PluginId::new("kubo-git").is_ok());
     }
+
+    #[test]
+    fn length_is_counted_in_characters_not_bytes() {
+        // "ññ" ocupa 4 bytes, pero son 2 caracteres: es demasiado corto.
+        assert_eq!(
+            PluginId::new("ññ"),
+            Err(PluginIdError::InvalidLength { len: 2 })
+        );
+    }
+
+    #[test]
+    fn rejects_uppercase_start() {
+        assert_eq!(PluginId::new("Abc"), Err(PluginIdError::InvalidStart('A')));
+    }
+
+    #[test]
+    fn parse_validates_like_new() {
+        let id: PluginId = "git-tools".parse().expect("valid id");
+        assert_eq!(id.to_string(), "git-tools");
+        assert_eq!("kubo".parse::<PluginId>(), Err(PluginIdError::Reserved));
+    }
 }
