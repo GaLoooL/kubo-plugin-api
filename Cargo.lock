@@ -251,6 +251,18 @@ name = "kubo-i18n-macro"
 version = "0.1.0"
 dependencies = [
  "kubo-build-check",
+ "kubo-types",
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "kubo-i18n-macro-fixture"
+version = "0.1.0"
+dependencies = [
+ "kubo-i18n-macro",
+ "kubo-types",
 ]
 
 [[package]]

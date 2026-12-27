@@ -1,0 +1,18 @@
+# Crate de prueba de la macro `i18n!`: la reexporta igual que lo harán
+# `kubo-i18n` y `kubo-plugin-sdk`, tiene sus propios Translation_Resources
+# (`locales/en/`).
+[package]
+name = "kubo-i18n-macro-fixture"
+description = "Test crate for the i18n! macro (not published)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+kubo-i18n-macro.workspace = true
+kubo-types.workspace = true
+
+[lints]
+workspace = true

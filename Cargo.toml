@@ -5,7 +5,9 @@
 
 [workspace]
 resolver = "3"
-members = ["crates/*"]
+# El segundo miembro es un crate de prueba de la macro `i18n!` (no se publica):
+# tiene sus propios Translation_Resources.
+members = ["crates/*", "crates/kubo-i18n-macro/tests/fixture"]
 
 [workspace.package]
 version = "0.1.0"
@@ -24,9 +26,10 @@ fluent-syntax = "0.12.0"
 # Lectura de `[package.metadata.kubo]` y `[workspace.metadata.kubo]` de los
 # `Cargo.toml` (kubo-build-check).
 toml = "1.2.3"
-# Escáner de usos de `i18n!`. `span-locations` permite leer la línea de cada
-# token fuera de una macro procedural.
+# Macro `i18n!` y escáner de sus usos. `span-locations` permite leer la línea de
+# cada token fuera de una macro procedural (en el escáner).
 syn = "3.0.10"
+quote = "1.0.47"
 proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 
 # Solo para pruebas (`[dev-dependencies]`).
