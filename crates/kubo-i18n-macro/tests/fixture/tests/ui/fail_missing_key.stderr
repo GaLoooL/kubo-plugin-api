@@ -1,0 +1,5 @@
+error: translation key `missing-key` has no message in the `en` translation resources (locales/en/*.ftl)
+ --> tests/ui/fail_missing_key.rs:6:23
+  |
+6 |     let _text = i18n!("missing-key");
+  |                       ^^^^^^^^^^^^^

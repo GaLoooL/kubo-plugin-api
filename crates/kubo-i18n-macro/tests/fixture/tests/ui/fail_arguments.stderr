@@ -1,0 +1,11 @@
+error: i18n! arguments must be named, such as i18n!("greeting", name = user)
+ --> tests/ui/fail_arguments.rs:7:41
+  |
+7 |     let _positional = i18n!("greeting", name);
+  |                                         ^^^^
+
+error: the argument `name` is given more than once
+ --> tests/ui/fail_arguments.rs:8:52
+  |
+8 |     let _repeated = i18n!("greeting", name = name, name = "Grace");
+  |                                                    ^^^^

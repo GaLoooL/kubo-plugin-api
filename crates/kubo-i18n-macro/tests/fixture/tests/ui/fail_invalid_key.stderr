@@ -1,0 +1,5 @@
+error: `save as` is not a valid translation key: translation key may only contain ASCII letters, digits, '-' and '_', got ' ' at position 4
+ --> tests/ui/fail_invalid_key.rs:6:23
+  |
+6 |     let _text = i18n!("save as");
+  |                       ^^^^^^^^^

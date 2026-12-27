@@ -1,0 +1,11 @@
+error: translation key `empty-message` has an empty message in the `en` translation resources (locales/en/*.ftl)
+ --> tests/ui/fail_unusable_messages.rs:6:24
+  |
+6 |     let _empty = i18n!("empty-message");
+  |                        ^^^^^^^^^^^^^^^
+
+error: translation key `broken` has no message in the `en` translation resources (locales/en/*.ftl); its entry is invalid and was ignored (locales/en/main.ftl:16): The select expression must have a default variant
+ --> tests/ui/fail_unusable_messages.rs:7:25
+  |
+7 |     let _broken = i18n!("broken", count = 1);
+  |                         ^^^^^^^^

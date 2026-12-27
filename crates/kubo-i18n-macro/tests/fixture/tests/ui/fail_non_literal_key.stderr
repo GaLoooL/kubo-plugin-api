@@ -1,0 +1,5 @@
+error: the translation key of i18n! must be a string literal, such as i18n!("save"); to choose a text at run time, map each value to its own literal key
+ --> tests/ui/fail_non_literal_key.rs:8:23
+  |
+8 |     let _text = i18n!(KEY);
+  |                       ^^^

@@ -36,6 +36,8 @@ proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 serde_json = "1.0.157"
 proptest = "1.12.0"
 tempfile = "3.27.0"
+# Pruebas de los errores de compilación de `i18n!` (crate de prueba de la macro).
+trybuild = "1.0.128"
 
 # Crates de este mismo workspace. Llevan `version` además de `path` para que se
 # puedan publicar o usar por git sin cambiar nada.

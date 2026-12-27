@@ -14,5 +14,9 @@ publish = false
 kubo-i18n-macro.workspace = true
 kubo-types.workspace = true
 
+[dev-dependencies]
+# Compila los casos de `tests/ui/` y compara sus errores con los `.stderr`.
+trybuild.workspace = true
+
 [lints]
 workspace = true
