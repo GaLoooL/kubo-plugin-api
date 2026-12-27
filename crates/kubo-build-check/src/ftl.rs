@@ -6,8 +6,9 @@
 use fluent_syntax::ast::{Entry, Expression, InlineExpression, Message, Pattern, PatternElement};
 use fluent_syntax::parser::{self, ErrorKind, ParserError};
 use fluent_syntax::serializer;
+use kubo_types::TextPosition;
 
-use crate::position::{line_column, offset_in};
+use crate::position::offset_in;
 
 /// Resultado de analizar un `.ftl`: mensajes válidos y errores de sintaxis.
 #[derive(Debug)]
@@ -44,8 +45,7 @@ pub(crate) struct SyntaxError {
 ///
 /// `fluent_syntax::parser::parse` no se detiene en el primer error: guarda
 /// cada entrada inválida como `Entry::Junk` y sigue con la siguiente (R40.4).
-/// Devuelve `Err` solo para indicar que hubo errores, junto con el recurso
-/// completo.
+/// Por eso el resultado tiene a la vez los mensajes válidos y los errores.
 pub(crate) fn parse_resource(source: &str) -> ParsedResource {
     let (resource, errors) = match parser::parse(source) {
         Ok(resource) => (resource, Vec::new()),
@@ -72,7 +72,7 @@ pub(crate) fn parse_resource(source: &str) -> ParsedResource {
 /// El tiempo de vida `'s` indica que el mensaje contiene porciones de `source`.
 fn parsed_message<'s>(source: &'s str, message: &Message<&'s str>) -> ParsedMessage {
     let name = message.id.name;
-    let (line, _column) = line_column(source, offset_in(source, name));
+    let line = TextPosition::from_offset(source, offset_in(source, name)).line;
     let non_empty = match &message.value {
         Some(pattern) => !is_empty_pattern(pattern),
         None => false,
@@ -124,11 +124,11 @@ fn syntax_error(source: &str, error: &ParserError) -> SyntaxError {
         .pos
         .start
         .clamp(entry.start, last_visible.max(entry.start));
-    let (line, column) = line_column(source, offset);
+    let position = TextPosition::from_offset(source, offset);
 
     SyntaxError {
-        line,
-        column,
+        line: position.line,
+        column: position.column,
         key: error_key(error, entry_text),
         cause: error.kind.to_string(),
     }

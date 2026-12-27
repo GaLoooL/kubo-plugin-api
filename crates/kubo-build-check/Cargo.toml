@@ -8,6 +8,8 @@ repository.workspace = true
 
 [dependencies]
 kubo-manifest.workspace = true
+# `TextPosition`: la misma conversión a línea y columna que usa Kubo_Core.
+kubo-types.workspace = true
 fluent-syntax.workspace = true
 proc-macro2.workspace = true
 syn.workspace = true
