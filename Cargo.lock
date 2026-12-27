@@ -74,6 +74,7 @@ name = "cargo-kubo-i18n"
 version = "0.1.0"
 dependencies = [
  "kubo-build-check",
+ "tempfile",
 ]
 
 [[package]]
