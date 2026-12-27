@@ -8,7 +8,7 @@ Plugin_API de [Kubo](https://github.com/GaLoooL/kubo): todo lo que comparten Kub
 |---|---|
 | `crates/kubo-types` | Tipos compartidos: `Owner`, `PluginId`, `PanelInstanceId`, `TranslationKey`, `Locale`, `LocalizableText`, `DisplayText`, `Value` |
 | `crates/kubo-manifest` | Manifest_Parser y Manifest_Printer del Plugin_Manifest (en desarrollo) |
-| `crates/kubo-build-check` | Comprobación de traducciones y del manifiesto al compilar (en desarrollo) |
+| `crates/kubo-build-check` | Comprobación de traducciones al compilar: análisis de los `.ftl`, escáner de usos de `i18n!`, informe del English_Baseline y salida para Cargo (la comprobación del manifiesto, en desarrollo) |
 | `crates/kubo-i18n-macro` | Macro procedural de `i18n!` (en desarrollo) |
 | `crates/kubo-plugin-sdk` | Plugin_SDK para escribir plugins en Rust (en desarrollo) |
 | `crates/cargo-kubo-i18n` | I18n_Check_Tool: `cargo kubo-i18n check` (en desarrollo) |

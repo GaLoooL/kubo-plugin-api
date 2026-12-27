@@ -7,4 +7,5 @@ Cada versión de la Plugin_API (API_Version) se publica con la misma versión en
 Primera versión. Todavía en desarrollo; la etiqueta `v0.1.0` se crea cuando esté completa.
 
 - `kubo-types`: `Owner`, `PluginId`, `PanelInstanceId`, `TranslationKey`, `Locale`, `LocalizableText`, `DisplayText` y `Value`.
-- Esqueletos de `kubo-manifest`, `kubo-build-check`, `kubo-i18n-macro`, `kubo-plugin-sdk` y `cargo-kubo-i18n`.
+- `kubo-build-check`: `load_locales`, `load_locale`, `scan_sources`, `baseline_report`, `emit_cargo`, `find_resource_dir` y `find_workspace`.
+- Esqueletos de `kubo-manifest`, `kubo-i18n-macro`, `kubo-plugin-sdk` y `cargo-kubo-i18n`.
