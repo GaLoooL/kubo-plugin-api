@@ -20,6 +20,9 @@ repository = "https://github.com/GaLoooL/kubo-plugin-api"
 unic-langid = "0.9.6"
 uuid = { version = "1.30.0", features = ["v4"] }
 
+# Solo para pruebas (`[dev-dependencies]`).
+serde_json = "1.0.157"
+
 # Crates de este mismo workspace. Llevan `version` además de `path` para que se
 # puedan publicar o usar por git sin cambiar nada.
 kubo-types = { path = "crates/kubo-types", version = "0.1.0" }

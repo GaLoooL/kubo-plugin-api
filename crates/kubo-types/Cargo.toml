@@ -12,5 +12,10 @@ repository.workspace = true
 unic-langid.workspace = true
 uuid.workspace = true
 
+# Solo para las pruebas: `tests/architecture.rs` lee la salida JSON de
+# `cargo metadata`. No se compila en los plugins.
+[dev-dependencies]
+serde_json.workspace = true
+
 [lints]
 workspace = true
