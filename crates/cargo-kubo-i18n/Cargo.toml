@@ -1,0 +1,13 @@
+[package]
+name = "cargo-kubo-i18n"
+description = "I18n_Check_Tool: cargo kubo-i18n check."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+kubo-build-check.workspace = true
+
+[lints]
+workspace = true

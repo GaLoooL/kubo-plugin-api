@@ -1,0 +1,8 @@
+# Toolchain fija para que todos compilen con la misma versión de Rust.
+# rustup la descarga automáticamente la primera vez que se ejecuta `cargo` aquí.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+# Los plugins se compilan como componentes WebAssembly para WASI 0.2.
+targets = ["wasm32-wasip2"]

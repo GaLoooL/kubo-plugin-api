@@ -1,0 +1,39 @@
+# Workspace de la Plugin_API de Kubo.
+#
+# Todos los crates comparten la versión 0.1.0, que también es la API_Version del
+# paquete WIT y de la etiqueta git `v0.1.0` (R30.1).
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+repository = "https://github.com/GaLoooL/kubo-plugin-api"
+
+# Versiones de la tabla "Versiones de crates verificadas" del diseño. Se escriben
+# como versión mínima compatible; `Cargo.lock` (versionado) fija la versión exacta.
+# Cada crate añade aquí lo que necesita en la tarea que lo usa.
+[workspace.dependencies]
+unic-langid = "0.9.6"
+uuid = { version = "1.30.0", features = ["v4"] }
+
+# Crates de este mismo workspace. Llevan `version` además de `path` para que se
+# puedan publicar o usar por git sin cambiar nada.
+kubo-types = { path = "crates/kubo-types", version = "0.1.0" }
+kubo-manifest = { path = "crates/kubo-manifest", version = "0.1.0" }
+kubo-build-check = { path = "crates/kubo-build-check", version = "0.1.0" }
+kubo-i18n-macro = { path = "crates/kubo-i18n-macro", version = "0.1.0" }
+
+# Toda la API pública lleva documentación: con `-D warnings` la falta de un `///`
+# en un elemento público hace fallar clippy.
+[workspace.lints.rust]
+missing_docs = "warn"
+
+# Varios crates todavía son esqueletos que declaran las dependencias del
+# diagrama de arquitectura sin usarlas, y Cargo avisaría de cada una. Quitar
+# esta excepción cuando todos los crates estén implementados (fase 6).
+[workspace.lints.cargo]
+unused_dependencies = "allow"

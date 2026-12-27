@@ -1,0 +1,13 @@
+[package]
+name = "kubo-build-check"
+description = "Translation and manifest checks shared by build scripts, the i18n! macro and cargo-kubo-i18n."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+kubo-manifest.workspace = true
+
+[lints]
+workspace = true

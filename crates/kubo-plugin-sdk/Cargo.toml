@@ -1,0 +1,14 @@
+[package]
+name = "kubo-plugin-sdk"
+description = "Rust SDK for writing Kubo plugins as WebAssembly components."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+kubo-types.workspace = true
+kubo-i18n-macro.workspace = true
+
+[lints]
+workspace = true

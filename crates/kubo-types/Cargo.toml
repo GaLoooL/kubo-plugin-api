@@ -1,0 +1,16 @@
+[package]
+name = "kubo-types"
+description = "Shared types between Kubo and its plugins: identifiers, locales, texts and values."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+# Sin dependencias hacia el host (kubo-core): este crate también se compila
+# para wasm32-wasip2 dentro de cada plugin.
+[dependencies]
+unic-langid.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

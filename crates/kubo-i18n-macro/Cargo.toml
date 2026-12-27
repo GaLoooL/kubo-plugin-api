@@ -1,0 +1,17 @@
+[package]
+name = "kubo-i18n-macro"
+description = "Procedural macro behind i18n!, which checks translation keys at compile time."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+# Rust exige que las macros procedurales vivan en un crate propio de tipo proc-macro.
+[lib]
+proc-macro = true
+
+[dependencies]
+kubo-build-check.workspace = true
+
+[lints]
+workspace = true

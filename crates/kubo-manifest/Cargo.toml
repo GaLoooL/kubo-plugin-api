@@ -1,0 +1,13 @@
+[package]
+name = "kubo-manifest"
+description = "Plugin_Manifest parser and printer for Kubo plugins."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+kubo-types.workspace = true
+
+[lints]
+workspace = true
